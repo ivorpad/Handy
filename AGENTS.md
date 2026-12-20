@@ -181,6 +181,7 @@ Handy supports command-line parameters on all platforms for integration with scr
 | `--start-hidden`         | Launch without showing the main window (tray icon visible) |
 | `--no-tray`              | Launch without system tray (closing window quits the app)  |
 | `--debug`                | Enable debug mode with verbose (Trace) logging             |
+| `--model-url <URL>`      | Fetch the next model download from this link, once         |
 
 **Key design decisions:**
 

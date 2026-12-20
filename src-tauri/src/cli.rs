@@ -28,6 +28,12 @@ pub struct CliArgs {
     #[arg(long)]
     pub debug: bool,
 
+    /// Fetch the next model you download from this link instead of Hugging
+    /// Face, once. For setting up where Hugging Face is out of reach: the link
+    /// may be single-use, and the file is still checked against the catalog.
+    #[arg(long, value_name = "URL")]
+    pub model_url: Option<String>,
+
     /// Transcribe this WAV (16 kHz mono) headlessly and exit. Runs the same
     /// batch transcription path as the app — no mic, no silence removal, no
     /// download (the model must already be installed). Long audio is still

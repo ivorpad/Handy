@@ -609,6 +609,10 @@ fn run_headless_transcription(app: &AppHandle, args: &CliArgs) -> i32 {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run(cli_args: CliArgs) {
+    if let Some(url) = &cli_args.model_url {
+        managers::model::set_one_time_model_url(url.clone());
+    }
+
     // Avoid ggml-metal residency-set teardown assertions when a native engine
     // outlives the Tauri shutdown sequence (#1902). This must happen before
     // transcribe-cpp initializes its Metal device. Advanced users can restore
@@ -909,6 +913,14 @@ pub fn run(cli_args: CliArgs) {
     // instance instead.
     if !headless_mode {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            // `--model-url` reaches a running Handy too; the window then opens
+            // (below) so the model can be picked.
+            if let Some(url) = <CliArgs as clap::Parser>::try_parse_from(&args)
+                .ok()
+                .and_then(|parsed| parsed.model_url)
+            {
+                managers::model::set_one_time_model_url(url);
+            }
             if args.iter().any(|a| a == "--toggle-transcription") {
                 signal_handle::send_transcription_input(app, "transcribe", "CLI");
             } else if args.iter().any(|a| a == "--toggle-post-process") {

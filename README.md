@@ -107,6 +107,7 @@ handy --cancel                  # Cancel the current operation
 handy --start-hidden            # Start without showing the main window
 handy --no-tray                 # Start without the system tray icon
 handy --debug                   # Enable debug mode with verbose logging
+handy --model-url <URL>         # Fetch the next model download from this link, once
 handy --help                    # Show all available flags
 ```
 

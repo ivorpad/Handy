@@ -22,6 +22,28 @@ use download::{
     HttpDownloadOutcome, RateMeter, DOWNLOAD_STALL_TIMEOUT, PROGRESS_THROTTLE, PROGRESS_TICK,
 };
 
+/// A link given with `--model-url`, waiting for the next model download.
+static ONE_TIME_MODEL_URL: Mutex<Option<String>> = Mutex::new(None);
+
+/// Use `url` for the next catalog model download, once (see `--model-url`).
+pub fn set_one_time_model_url(url: String) {
+    *ONE_TIME_MODEL_URL.lock().unwrap_or_else(|e| e.into_inner()) = Some(url);
+}
+
+/// The waiting one-time link as a mirror of `model_id`, removing it. The
+/// catalog supplies the expected hash, so a file it doesn't list leaves the
+/// link for a model it does.
+fn take_one_time_model_link(model_id: &str) -> Option<crate::catalog::MirrorFile> {
+    let listed = crate::catalog::mirror_fallbacks(model_id)
+        .into_iter()
+        .next()?;
+    let url = ONE_TIME_MODEL_URL
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .take()?;
+    Some(crate::catalog::MirrorFile { url, ..listed })
+}
+
 /// Where a model comes from and how Handy obtains it — the routing discriminant
 /// for downloading and on-disk resolution.
 #[derive(Debug, Clone, Serialize, Deserialize, Type)]
@@ -1812,6 +1834,32 @@ impl ModelManager {
         // were all reset on an affected network in #1579, while one stream
         // succeeded; four is a less aggressive fast path, and every retry uses
         // the known-compatible request pattern.
+        // A one-time link goes first: it is given because Hugging Face is out
+        // of reach here, and waiting out the retries below would waste minutes.
+        if let Some(link) = take_one_time_model_link(&model_id) {
+            info!("Fetching {} from the one-time link", model_id);
+            match self
+                .download_from_mirror(&model_id, &filename, &link, cancel_token.clone())
+                .await
+            {
+                Ok(true) => {
+                    cleanup.disarmed = true;
+                    self.update_download_status()?;
+                    self.cancel_flags.lock().unwrap().remove(&model_id);
+                    let _ = self.app_handle.emit("model-download-complete", &model_id);
+                    return Ok(());
+                }
+                Ok(false) => {
+                    info!("One-time link download cancelled for: {}", model_id);
+                    return Ok(());
+                }
+                Err(e) => warn!(
+                    "One-time link failed for {}: {:?}; trying Hugging Face",
+                    model_id, e
+                ),
+            }
+        }
+
         const ATTEMPT_STREAMS: [usize; 4] = [4, 1, 1, 1];
         let mut attempt: usize = 1;
         let hf_error = loop {
@@ -2400,6 +2448,24 @@ impl ModelManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn one_time_model_link_serves_one_catalog_download() {
+        let id = "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf";
+        let expected = crate::catalog::mirror_fallbacks(id)
+            .into_iter()
+            .next()
+            .expect("the catalog offers this model");
+
+        set_one_time_model_url("https://example.test/f/abc/direct".to_string());
+        // A file the catalog can't vouch for leaves the link for one it can.
+        assert!(take_one_time_model_link("someone/custom-model.gguf").is_none());
+        let link = take_one_time_model_link(id).expect("the link is waiting");
+        assert_eq!(link.url, "https://example.test/f/abc/direct");
+        assert_eq!(link.sha256, expected.sha256);
+        assert_eq!(link.size_bytes, expected.size_bytes);
+        assert!(take_one_time_model_link(id).is_none());
+    }
     use std::fs::File;
     use std::io::Write;
     use tempfile::TempDir;
