@@ -148,6 +148,11 @@ pub fn initialize_enigo(app: AppHandle) -> Result<(), String> {
         return Ok(());
     }
 
+    // Enigo asks macOS to show its Accessibility prompt when it has no access.
+    if !crate::input_access::can_inject_input() {
+        return Err("Accessibility permission is not granted".into());
+    }
+
     // Try to initialize
     match EnigoState::new() {
         Ok(enigo_state) => {
@@ -193,6 +198,18 @@ pub fn initialize_shortcuts(app: AppHandle) -> Result<(), String> {
 
     log::info!("Shortcuts initialized successfully");
     Ok(())
+}
+
+/// The user chose to run without the macOS Accessibility permission. Remember
+/// it so the permission screen stops asking, and start the shortcuts that
+/// normally wait for the grant.
+#[specta::specta]
+#[tauri::command]
+pub fn skip_accessibility(app: AppHandle) -> Result<(), String> {
+    let mut settings = crate::settings::get_settings(&app);
+    settings.accessibility_skipped = true;
+    crate::settings::write_settings(&app, settings);
+    initialize_shortcuts(app)
 }
 
 /// Mark onboarding as finished; called when its last screen closes, so quitting

@@ -82,6 +82,10 @@
       "hintBoth": "Zezwól na oba, aby kontynuować",
       "hintMicrophone": "Zezwól na mikrofon, aby kontynuować",
       "welcomeBack": "Witaj z powrotem. Kontynuujemy od miejsca, w którym skończyliśmy.",
+      "withoutAccessibility": {
+        "offer": "Nie możesz zezwolić na Dostępność na tym Macu? <skip>Kontynuuj bez niej</skip>. Handy nie może wtedy pisać za Ciebie: kopiuje Twoje słowa, a Ty wklejasz je za pomocą ⌘V. Twój skrót musi też zawierać zwykły klawisz, np. ⌥Space.",
+        "chosen": "Kontynuujesz bez Dostępności. Handy kopiuje Twoje słowa, a Ty wklejasz je za pomocą ⌘V. Zezwól na nią powyżej w dowolnym momencie, aby Handy pisał za Ciebie."
+      },
       "relaunch": "Skrót nadal nie reaguje? <relaunch>Uruchom Handy ponownie</relaunch>, a wrócisz dokładnie tutaj."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transkrypcja...",
     "processing": "Przetwarzanie...",
-    "loadingModel": "Wczytywanie modelu..."
+    "loadingModel": "Wczytywanie modelu...",
+    "copied": "Skopiowano. Naciśnij ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} może blokować 1 skrót",

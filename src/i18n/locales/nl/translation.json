@@ -82,6 +82,10 @@
       "hintBoth": "Sta beide toe om door te gaan",
       "hintMicrophone": "Sta de microfoon toe om door te gaan",
       "welcomeBack": "Welkom terug. We gaan verder waar je was gebleven.",
+      "withoutAccessibility": {
+        "offer": "Kun je Toegankelijkheid niet toestaan op deze Mac? <skip>Ga verder zonder</skip>. Handy kan dan niet voor je typen: het kopieert je woorden en jij plakt ze met ⌘V. Je sneltoets heeft ook een gewone toets nodig, zoals ⌥Space.",
+        "chosen": "Je gaat verder zonder Toegankelijkheid. Handy kopieert je woorden en jij plakt ze met ⌘V. Sta het hierboven op elk moment toe om Handy voor je te laten typen."
+      },
       "relaunch": "Reageert de sneltoets hierna niet? <relaunch>Start Handy opnieuw</relaunch> en je komt direct weer hier uit."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transcriberen...",
     "processing": "Verwerken...",
-    "loadingModel": "Model laden..."
+    "loadingModel": "Model laden...",
+    "copied": "Gekopieerd. Druk op ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blokkeert mogelijk 1 sneltoets",

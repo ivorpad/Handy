@@ -82,6 +82,10 @@
       "hintBoth": "Pro pokračování povolte obojí",
       "hintMicrophone": "Pro pokračování povolte mikrofon",
       "welcomeBack": "Vítejte zpět. Pokračujeme tam, kde jste skončili.",
+      "withoutAccessibility": {
+        "offer": "Nemůžete na tomto Macu povolit Zpřístupnění? <skip>Pokračujte bez něj</skip>. Handy pak za vás nemůže psát: zkopíruje vaše slova a vy je vložíte pomocí ⌘V. Vaše zkratka také musí obsahovat běžnou klávesu, například ⌥Space.",
+        "chosen": "Pokračujete bez Zpřístupnění. Handy zkopíruje vaše slova a vy je vložíte pomocí ⌘V. Kdykoli ho výše povolte, aby Handy psal za vás."
+      },
       "relaunch": "Zkratka po tomhle nereaguje? <relaunch>Restartujte Handy</relaunch> a skončíte hned zase tady."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Přepisuji...",
     "processing": "Zpracovávám...",
-    "loadingModel": "Načítání modelu..."
+    "loadingModel": "Načítání modelu...",
+    "copied": "Zkopírováno. Stiskněte ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} může blokovat 1 zkratku",

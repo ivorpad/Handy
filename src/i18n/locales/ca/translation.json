@@ -82,6 +82,10 @@
       "hintBoth": "Permeteu-los tots dos per continuar",
       "hintMicrophone": "Permeteu el micròfon per continuar",
       "welcomeBack": "Us donem la benvinguda de nou. Continuem on ho havíeu deixat.",
+      "withoutAccessibility": {
+        "offer": "No podeu permetre l'Accessibilitat en aquest Mac? <skip>Continueu sense</skip>. Aleshores el Handy no pot escriure per vosaltres: copia les vostres paraules i les enganxeu amb ⌘V. La drecera també necessita una tecla normal, com ara ⌥Space.",
+        "chosen": "Continueu sense Accessibilitat. El Handy copia les vostres paraules i les enganxeu amb ⌘V. Permeteu-la més amunt en qualsevol moment perquè el Handy escrigui per vosaltres."
+      },
       "relaunch": "La drecera no respon després d'això? <relaunch>Reinicieu el Handy</relaunch> i tornareu a aparèixer just aquí."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "S'està transcrivint...",
     "processing": "S'està processant...",
-    "loadingModel": "S'està carregant el model..."
+    "loadingModel": "S'està carregant el model...",
+    "copied": "Copiat. Premeu ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} pot estar blocant 1 drecera",

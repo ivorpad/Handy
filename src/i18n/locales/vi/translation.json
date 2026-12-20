@@ -82,6 +82,10 @@
       "hintBoth": "Hãy cho phép cả hai để tiếp tục",
       "hintMicrophone": "Hãy cho phép micrô để tiếp tục",
       "welcomeBack": "Chào mừng bạn quay lại. Tiếp tục từ chỗ bạn đã dừng.",
+      "withoutAccessibility": {
+        "offer": "Không thể cho phép Trợ năng trên máy Mac này? <skip>Tiếp tục mà không cần quyền này</skip>. Khi đó Handy không thể gõ thay bạn: Handy sao chép lời bạn nói và bạn dán bằng ⌘V. Phím tắt của bạn cũng cần có một phím thường, ví dụ ⌥Space.",
+        "chosen": "Đang tiếp tục mà không có Trợ năng. Handy sao chép lời bạn nói và bạn dán bằng ⌘V. Hãy cho phép ở trên bất cứ lúc nào để Handy gõ thay bạn."
+      },
       "relaunch": "Phím tắt không phản hồi sau bước này? <relaunch>Khởi chạy lại Handy</relaunch> và bạn sẽ quay lại đúng chỗ này."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Đang chuyển đổi...",
     "processing": "Đang xử lý...",
-    "loadingModel": "Đang tải mô hình..."
+    "loadingModel": "Đang tải mô hình...",
+    "copied": "Đã sao chép. Nhấn ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} có thể đang chặn 1 phím tắt",

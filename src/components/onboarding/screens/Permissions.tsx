@@ -121,7 +121,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
       progress={progress}
       onBack={onBack}
       hint={
-        permissions.allGranted
+        permissions.canContinue
           ? ""
           : t(
               isMac
@@ -133,7 +133,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
         <Button
           variant="primary"
           size="lg"
-          disabled={!permissions.allGranted}
+          disabled={!permissions.canContinue}
           onClick={() => {
             if (welcomeBack) set({ welcomeBack: false });
             onContinue();
@@ -200,15 +200,24 @@ export const Permissions: React.FC<PermissionsProps> = ({
         </div>
         <p
           className={`mt-[18px] mb-0 text-small text-ink-3 ${
-            isMac && permissions.accessibility === "granted"
-              ? "visible"
-              : "invisible"
+            isMac ? "visible" : "invisible"
           }`}
         >
-          <Trans
-            i18nKey="onboarding.permissions.relaunch"
-            components={{ relaunch: <TextLink onClick={relaunchHandy} /> }}
-          />
+          {permissions.accessibility === "granted" ? (
+            <Trans
+              i18nKey="onboarding.permissions.relaunch"
+              components={{ relaunch: <TextLink onClick={relaunchHandy} /> }}
+            />
+          ) : permissions.accessibilitySkipped ? (
+            t("onboarding.permissions.withoutAccessibility.chosen")
+          ) : (
+            <Trans
+              i18nKey="onboarding.permissions.withoutAccessibility.offer"
+              components={{
+                skip: <TextLink onClick={permissions.skipAccessibility} />,
+              }}
+            />
+          )}
         </p>
       </ScreenMain>
     </OnboardingShell>

@@ -82,6 +82,10 @@
       "hintBoth": "Tillad begge for at fortsætte",
       "hintMicrophone": "Tillad mikrofonen for at fortsætte",
       "welcomeBack": "Velkommen tilbage. Vi fortsætter, hvor du slap.",
+      "withoutAccessibility": {
+        "offer": "Kan du ikke tillade Hjælpemidler på denne Mac? <skip>Fortsæt uden</skip>. Så kan Handy ikke skrive for dig: Den kopierer dine ord, og du indsætter dem med ⌘V. Din genvej skal også indeholde en almindelig tast, f.eks. ⌥Space.",
+        "chosen": "Fortsætter uden Hjælpemidler. Handy kopierer dine ord, og du indsætter dem med ⌘V. Tillad det ovenfor når som helst, så Handy kan skrive for dig."
+      },
       "relaunch": "Reagerer genvejen ikke efter dette? <relaunch>Genstart Handy</relaunch>, så lander du lige her igen."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transskriberer...",
     "processing": "Behandler...",
-    "loadingModel": "Indlæser model..."
+    "loadingModel": "Indlæser model...",
+    "copied": "Kopieret. Tryk på ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blokerer muligvis 1 genvej",

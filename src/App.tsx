@@ -39,7 +39,11 @@ import { getLanguageDirection, initializeRTL } from "@/lib/utils/rtl";
 
 // flow is first-run onboarding; the rest are single screens for returning users.
 type OnboardingStep =
-  "flow" | "permissions" | "migration" | "replaceModel" | "done";
+  | "flow"
+  | "permissions"
+  | "migration"
+  | "replaceModel"
+  | "done";
 
 const renderSettingsContent = (
   section: SidebarSection,
@@ -280,7 +284,12 @@ function App() {
               checkAccessibilityPermission(),
               checkMicrophonePermission(),
             ]);
-            if (!hasAccessibility || !hasMicrophone) {
+            const withoutAccessibility =
+              settingsResult.data.accessibility_skipped === true;
+            if (
+              (!hasAccessibility && !withoutAccessibility) ||
+              !hasMicrophone
+            ) {
               await revealMainWindowForPermissions();
               setOnboardingStep("permissions");
               return;

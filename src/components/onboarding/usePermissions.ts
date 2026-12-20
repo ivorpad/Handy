@@ -24,6 +24,11 @@ export interface Permissions {
   /** Something still needs allowing (decided by the first check). */
   needed: boolean;
   allGranted: boolean;
+  /** Enough to go on: all granted, or Accessibility skipped on macOS. */
+  canContinue: boolean;
+  /** macOS: the user chose to go on without Accessibility. */
+  accessibilitySkipped: boolean;
+  skipAccessibility: () => Promise<void>;
   /** Asked once already: asking again opens the OS settings instead. */
   microphoneAsked: boolean;
   requestMicrophone: () => Promise<void>;
@@ -56,6 +61,7 @@ export const usePermissions = (preview: boolean): Permissions => {
   const [microphone, setMicrophone] = useState<PermissionStatus>("checking");
   const [accessibility, setAccessibility] =
     useState<PermissionStatus>("checking");
+  const [accessibilitySkipped, setAccessibilitySkipped] = useState(false);
   const [needed, setNeeded] = useState(false);
   const [microphoneAsked, setMicrophoneAsked] = useState(false);
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -68,6 +74,8 @@ export const usePermissions = (preview: boolean): Permissions => {
     : isWindows
       ? microphone === "granted"
       : true;
+  const canContinue =
+    allGranted || (isMacOS && accessibilitySkipped && microphone === "granted");
 
   const hasWindowsMicrophoneAccess = useCallback(async () => {
     const status = await commands.getWindowsMicrophonePermissionStatus();
@@ -109,11 +117,20 @@ export const usePermissions = (preview: boolean): Permissions => {
     const check = async () => {
       if (isMacOS) {
         try {
-          const [acc, mic] = await readMac();
+          const [[acc, mic], saved] = await Promise.all([
+            readMac(),
+            commands.getAppSettings(),
+          ]);
+          const skipped =
+            !acc &&
+            saved.status === "ok" &&
+            saved.data.accessibility_skipped === true;
           if (acc) await initializeAfterAccessibility();
+          else if (skipped) await commands.initializeShortcuts();
+          setAccessibilitySkipped(skipped);
           setAccessibility(acc ? "granted" : "needed");
           setMicrophone(mic ? "granted" : "needed");
-          setNeeded(!(acc && mic));
+          setNeeded(!((acc || skipped) && mic));
           if (acc && mic) await onAllGranted();
         } catch (error) {
           console.error("Failed to check macOS permissions:", error);
@@ -228,6 +245,18 @@ export const usePermissions = (preview: boolean): Permissions => {
     }
   };
 
+  const skipAccessibility = async () => {
+    if (preview) return;
+    try {
+      const result = await commands.skipAccessibility();
+      if (result.status === "error") throw new Error(result.error);
+      setAccessibilitySkipped(true);
+    } catch (error) {
+      console.error("Failed to continue without accessibility:", error);
+      toast.error(t("onboarding.permissions.errors.requestFailed"));
+    }
+  };
+
   const requestMicrophone = async () => {
     if (preview) return;
     try {
@@ -258,6 +287,9 @@ export const usePermissions = (preview: boolean): Permissions => {
     checked: microphone !== "checking" && accessibility !== "checking",
     needed,
     allGranted,
+    canContinue,
+    accessibilitySkipped,
+    skipAccessibility,
     microphoneAsked,
     requestMicrophone,
     requestAccessibility,

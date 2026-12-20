@@ -82,6 +82,10 @@
       "hintBoth": "Allow both to continue",
       "hintMicrophone": "Allow the microphone to continue",
       "welcomeBack": "Welcome back. Picking up where you left off.",
+      "withoutAccessibility": {
+        "offer": "Can't allow Accessibility on this Mac? <skip>Continue without it</skip>. Handy can't type for you then: it copies your words and you paste them with ⌘V. Your shortcut also needs a regular key, like ⌥Space.",
+        "chosen": "Continuing without Accessibility. Handy copies your words and you paste them with ⌘V. Allow it above at any time to have Handy type for you."
+      },
       "relaunch": "Shortcut not responding after this? <relaunch>Relaunch Handy</relaunch> and you'll land right back here."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transcribing...",
     "processing": "Processing...",
-    "loadingModel": "Loading model..."
+    "loadingModel": "Loading model...",
+    "copied": "Copied. Press ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} may be blocking 1 shortcut",

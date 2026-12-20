@@ -13,7 +13,12 @@ import i18n, { syncLanguageFromSettings } from "@/i18n";
 import type { ModelStateEvent } from "@/lib/types/events";
 import { getLanguageDirection } from "@/lib/utils/rtl";
 
-type OverlayState = "recording" | "streaming" | "transcribing" | "processing";
+type OverlayState =
+  | "recording"
+  | "streaming"
+  | "transcribing"
+  | "processing"
+  | "copied";
 
 // Number of reactive bars in the waveform (the simple, smoothed style shared by
 // every overlay form). Mic levels arrive as 16 FFT buckets; we take the first N.
@@ -358,9 +363,21 @@ const RecordingOverlay: React.FC = () => {
       className={`ov-stage ${position} ov-fade ${isVisible ? "show" : ""}`}
     >
       <div
-        className={`scard compact ${working && isVisible ? "cworking" : ""}`}
+        className={`scard compact ${
+          (working || state === "copied") && isVisible ? "cworking" : ""
+        }`}
       >
-        {working ? workingRow(workLabel, true) : listeningRow(false, true)}
+        {state === "copied" ? (
+          <div className="sbase">
+            <div className="sbase-l" />
+            <span className="swork-label">{t("overlay.copied")}</span>
+            <div className="sbase-r" />
+          </div>
+        ) : working ? (
+          workingRow(workLabel, true)
+        ) : (
+          listeningRow(false, true)
+        )}
       </div>
     </div>
   );

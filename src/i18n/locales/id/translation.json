@@ -82,6 +82,10 @@
       "hintBoth": "Izinkan keduanya untuk melanjutkan",
       "hintMicrophone": "Izinkan mikrofon untuk melanjutkan",
       "welcomeBack": "Selamat datang kembali. Kita lanjutkan dari tadi.",
+      "withoutAccessibility": {
+        "offer": "Tidak bisa mengizinkan Aksesibilitas di Mac ini? <skip>Lanjutkan tanpa izin ini</skip>. Handy jadi tidak bisa mengetik untuk Anda: Handy menyalin kata-kata Anda dan Anda menempelkannya dengan ⌘V. Pintasan Anda juga memerlukan tombol biasa, seperti ⌥Space.",
+        "chosen": "Melanjutkan tanpa Aksesibilitas. Handy menyalin kata-kata Anda dan Anda menempelkannya dengan ⌘V. Izinkan di atas kapan saja agar Handy mengetik untuk Anda."
+      },
       "relaunch": "Pintasan tidak merespons setelah ini? <relaunch>Luncurkan ulang Handy</relaunch> dan Anda akan kembali tepat ke sini."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Mentranskripsikan...",
     "processing": "Memproses...",
-    "loadingModel": "Memuat model..."
+    "loadingModel": "Memuat model...",
+    "copied": "Disalin. Tekan ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} mungkin memblokir 1 pintasan",

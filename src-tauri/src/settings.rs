@@ -421,6 +421,10 @@ pub struct AppSettings {
     pub selected_model: String,
     #[serde(default)]
     pub onboarding_completed: bool,
+    /// macOS: the user continued without the Accessibility permission, so
+    /// launch stops asking for it. See `input_access`.
+    #[serde(default)]
+    pub accessibility_skipped: bool,
     #[serde(default = "default_always_on_microphone")]
     pub always_on_microphone: bool,
     #[serde(default)]
@@ -996,6 +1000,7 @@ pub fn get_default_settings() -> AppSettings {
         whats_new_last_seen_version: default_whats_new_last_seen_version(),
         selected_model: "".to_string(),
         onboarding_completed: false,
+        accessibility_skipped: false,
         always_on_microphone: false,
         spoken_languages: Vec::new(),
         selected_microphone: None,

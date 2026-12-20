@@ -34,6 +34,30 @@ use crate::tray;
 pub fn init_shortcuts(app: &AppHandle) {
     let user_settings = settings::load_or_create_app_settings(app);
 
+    // handy-keys listens through an event tap, which macOS leaves dead without
+    // Accessibility. Carbon hotkeys (the Tauri backend) still fire, so those
+    // who chose to go without it switch for good, as for any other handy-keys
+    // failure below. A grant that is only missing for now keeps handy-keys.
+    if user_settings.keyboard_implementation == KeyboardImplementation::HandyKeys
+        && user_settings.accessibility_skipped
+        && !crate::input_access::can_inject_input()
+    {
+        warn!("No Accessibility permission: using the Tauri global shortcut implementation");
+        let mut settings = user_settings;
+        settings.keyboard_implementation = KeyboardImplementation::Tauri;
+        settings::write_settings(app, settings);
+        let reset = register_all_shortcuts_for_implementation(app, KeyboardImplementation::Tauri);
+        let _ = app.emit(
+            "settings-changed",
+            serde_json::json!({
+                "setting": "keyboard_implementation",
+                "value": "tauri",
+                "reset_bindings": reset
+            }),
+        );
+        return;
+    }
+
     // Check which implementation to use
     match user_settings.keyboard_implementation {
         KeyboardImplementation::Tauri => {

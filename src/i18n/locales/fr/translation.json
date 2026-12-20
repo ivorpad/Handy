@@ -82,6 +82,10 @@
       "hintBoth": "Autorisez les deux pour continuer",
       "hintMicrophone": "Autorisez le microphone pour continuer",
       "welcomeBack": "Content de vous revoir. On reprend là où vous en étiez.",
+      "withoutAccessibility": {
+        "offer": "Impossible d'autoriser Accessibilité sur ce Mac ? <skip>Continuez sans</skip>. Handy ne peut alors pas écrire à votre place : il copie vos mots et vous les collez avec ⌘V. Votre raccourci doit aussi comporter une touche normale, comme ⌥Space.",
+        "chosen": "Vous continuez sans Accessibilité. Handy copie vos mots et vous les collez avec ⌘V. Autorisez-la ci-dessus à tout moment pour que Handy écrive à votre place."
+      },
       "relaunch": "Le raccourci ne répond pas après ça ? <relaunch>Relancez Handy</relaunch> et vous reviendrez directement ici."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transcription...",
     "processing": "Traitement...",
-    "loadingModel": "Chargement du modèle..."
+    "loadingModel": "Chargement du modèle...",
+    "copied": "Copié. Appuyez sur ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} bloque peut-être 1 raccourci",

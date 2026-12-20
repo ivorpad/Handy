@@ -82,6 +82,10 @@
       "hintBoth": "Erlaube beides, um fortzufahren",
       "hintMicrophone": "Erlaube das Mikrofon, um fortzufahren",
       "welcomeBack": "Willkommen zurück. Es geht dort weiter, wo du aufgehört hast.",
+      "withoutAccessibility": {
+        "offer": "Du kannst Bedienungshilfen auf diesem Mac nicht erlauben? <skip>Ohne fortfahren</skip>. Handy kann dann nicht für dich tippen: Es kopiert deine Worte und du fügst sie mit ⌘V ein. Dein Tastenkürzel braucht außerdem eine normale Taste, etwa ⌥Space.",
+        "chosen": "Es geht ohne Bedienungshilfen weiter. Handy kopiert deine Worte und du fügst sie mit ⌘V ein. Erlaube sie oben jederzeit, damit Handy für dich tippt."
+      },
       "relaunch": "Tastenkürzel reagiert danach nicht? <relaunch>Handy neu starten</relaunch> und du landest direkt wieder hier."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transkribiere...",
     "processing": "Verarbeite...",
-    "loadingModel": "Modell wird geladen..."
+    "loadingModel": "Modell wird geladen...",
+    "copied": "Kopiert. Drücke ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blockiert möglicherweise 1 Tastenkürzel",

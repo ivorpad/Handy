@@ -38,6 +38,8 @@ use tauri_specta::Event;
 pub enum TranscriptionOutcome {
     /// The text was typed.
     Typed,
+    /// The text was left on the clipboard for the user to paste.
+    Copied,
     /// Nothing was heard, so nothing was typed.
     Empty,
     /// The microphone sent only digital silence (e.g. muted).
@@ -81,6 +83,8 @@ fn empty_outcome(input_silent: bool) -> TranscriptionOutcome {
 }
 
 const CANCELLATION_POLL_INTERVAL: Duration = Duration::from_millis(25);
+/// How long the overlay says the transcript was copied.
+const COPIED_NOTICE: Duration = Duration::from_millis(2500);
 
 /// Bumped per recording session, so a late paste from an earlier session
 /// doesn't reset the tray or hide the overlay of a newer one.
@@ -1200,7 +1204,13 @@ impl ShortcutAction for TranscribeAction {
                                         let inserted_text = final_text.clone();
                                         let outcome =
                                             match utils::paste(final_text, ah_clone.clone()) {
-                                                Ok(()) => {
+                                                Ok(utils::Delivery::Copied) => {
+                                                    if let Some(observation) = observation {
+                                                        context::discard_learning(&observation);
+                                                    }
+                                                    TranscriptionOutcome::Copied
+                                                }
+                                                Ok(utils::Delivery::Typed) => {
                                                     debug!(
                                                         "Text pasted successfully in {:?}",
                                                         paste_time.elapsed()
@@ -1234,9 +1244,15 @@ impl ShortcutAction for TranscribeAction {
                                             };
                                         // A new session may have started while
                                         // this paste ran; the UI is now its.
-                                        if RECORDING_SESSION.load(Ordering::SeqCst) == session {
-                                            utils::hide_recording_overlay(&ah_clone);
+                                        let ours =
+                                            || RECORDING_SESSION.load(Ordering::SeqCst) == session;
+                                        if ours() {
                                             set_tray_state(&ah_clone, TrayIconState::Idle);
+                                            if outcome == TranscriptionOutcome::Copied {
+                                                utils::show_copied_overlay(&ah_clone);
+                                            } else {
+                                                utils::hide_recording_overlay(&ah_clone);
+                                            }
                                         }
                                         emit_transcription_complete(
                                             &ah_clone,
@@ -1244,6 +1260,12 @@ impl ShortcutAction for TranscribeAction {
                                             sample_count,
                                             stop_time,
                                         );
+                                        if outcome == TranscriptionOutcome::Copied {
+                                            std::thread::sleep(COPIED_NOTICE);
+                                            if ours() {
+                                                utils::hide_recording_overlay(&ah_clone);
+                                            }
+                                        }
                                     })
                                     .map(|_| ())
                                     .unwrap_or_else(|e| {

@@ -657,6 +657,19 @@ async initializeShortcuts() : Promise<Result<null, string>> {
 }
 },
 /**
+ * The user chose to run without the macOS Accessibility permission. Remember
+ * it so the permission screen stops asking, and start the shortcuts that
+ * normally wait for the grant.
+ */
+async skipAccessibility() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("skip_accessibility") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Mark onboarding as finished; called when its last screen closes, so quitting
  * midway resumes the flow.
  */
@@ -1524,7 +1537,12 @@ hold_threshold_ms?: number; audio_feedback?: boolean; audio_feedback_volume?: nu
  * upgrading from before this key existed are blanked by the migration so they
  * see the current release's notes — see `apply_settings_migrations`.
  */
-whats_new_last_seen_version?: string; selected_model?: string; onboarding_completed?: boolean; always_on_microphone?: boolean; selected_microphone?: string | null; 
+whats_new_last_seen_version?: string; selected_model?: string; onboarding_completed?: boolean; 
+/**
+ * macOS: the user continued without the Accessibility permission, so
+ * launch stops asking for it. See `input_access`.
+ */
+accessibility_skipped?: boolean; always_on_microphone?: boolean; selected_microphone?: string | null; 
 /**
  * Which input channel to use on the selected microphone device.
  * None means "average all channels" (original behavior).
@@ -1818,6 +1836,10 @@ export type TranscriptionOutcome =
  * The text was typed.
  */
 "typed" | 
+/**
+ * The text was left on the clipboard for the user to paste.
+ */
+"copied" | 
 /**
  * Nothing was heard, so nothing was typed.
  */

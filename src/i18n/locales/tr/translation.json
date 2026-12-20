@@ -82,6 +82,10 @@
       "hintBoth": "Devam etmek için ikisine de izin verin",
       "hintMicrophone": "Devam etmek için mikrofona izin verin",
       "welcomeBack": "Tekrar hoş geldiniz. Kaldığınız yerden devam ediyoruz.",
+      "withoutAccessibility": {
+        "offer": "Bu Mac'te Erişilebilirlik iznini veremiyor musunuz? <skip>Bu izin olmadan devam edin</skip>. Bu durumda Handy sizin yerinize yazamaz: sözlerinizi kopyalar, siz de ⌘V ile yapıştırırsınız. Kısayolunuzda ayrıca ⌥Space gibi normal bir tuş bulunmalıdır.",
+        "chosen": "Erişilebilirlik olmadan devam ediliyor. Handy sözlerinizi kopyalar, siz de ⌘V ile yapıştırırsınız. Handy'nin sizin yerinize yazması için yukarıdan istediğiniz zaman izin verin."
+      },
       "relaunch": "Bundan sonra kısayol yanıt vermiyor mu? <relaunch>Handy'yi yeniden başlatın</relaunch>, doğrudan buraya döneceksiniz."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transkribe ediliyor...",
     "processing": "İşleniyor...",
-    "loadingModel": "Model yükleniyor..."
+    "loadingModel": "Model yükleniyor...",
+    "copied": "Kopyalandı. ⌘V'ye basın"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 1 kısayolu engelliyor olabilir",

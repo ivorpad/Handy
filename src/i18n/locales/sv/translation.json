@@ -82,6 +82,10 @@
       "hintBoth": "Tillåt båda för att fortsätta",
       "hintMicrophone": "Tillåt mikrofonen för att fortsätta",
       "welcomeBack": "Välkommen tillbaka. Vi fortsätter där du slutade.",
+      "withoutAccessibility": {
+        "offer": "Kan du inte tillåta Hjälpmedel på den här Macen? <skip>Fortsätt utan</skip>. Då kan Handy inte skriva åt dig: den kopierar dina ord och du klistrar in dem med ⌘V. Din genväg behöver också en vanlig tangent, till exempel ⌥Space.",
+        "chosen": "Fortsätter utan Hjälpmedel. Handy kopierar dina ord och du klistrar in dem med ⌘V. Tillåt det ovan när som helst så att Handy kan skriva åt dig."
+      },
       "relaunch": "Svarar inte genvägen efter detta? <relaunch>Starta om Handy</relaunch> så hamnar du direkt här igen."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transkriberar...",
     "processing": "Bearbetar...",
-    "loadingModel": "Laddar modell..."
+    "loadingModel": "Laddar modell...",
+    "copied": "Kopierat. Tryck på ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} kanske blockerar 1 kortkommando",

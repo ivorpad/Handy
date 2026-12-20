@@ -82,6 +82,10 @@
       "hintBoth": "请允许两项权限后继续",
       "hintMicrophone": "请允许使用麦克风后继续",
       "welcomeBack": "欢迎回来，我们接着刚才的步骤继续。",
+      "withoutAccessibility": {
+        "offer": "无法在这台 Mac 上允许辅助功能？<skip>不使用它继续</skip>。这样 Handy 就无法替您输入：它会拷贝您说的内容，由您按 ⌘V 粘贴。您的快捷键还需要包含一个普通按键，例如 ⌥Space。",
+        "chosen": "正在不使用辅助功能的情况下继续。Handy 会拷贝您说的内容，由您按 ⌘V 粘贴。随时可在上方允许，让 Handy 替您输入。"
+      },
       "relaunch": "之后快捷键没有反应？<relaunch>重新启动 Handy</relaunch>，您会直接回到这里。"
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "正在转录...",
     "processing": "处理中...",
-    "loadingModel": "正在加载模型..."
+    "loadingModel": "正在加载模型...",
+    "copied": "已拷贝，请按 ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 可能正在阻止 1 个快捷键",

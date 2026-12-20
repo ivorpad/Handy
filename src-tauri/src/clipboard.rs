@@ -30,6 +30,12 @@ fn with_enigo<T: Send + 'static>(
     app_handle
         .run_on_main_thread(move || {
             let result = (|| {
+                // Accessibility granted after launch: nothing started Enigo yet.
+                if app.try_state::<EnigoState>().is_none()
+                    && crate::input_access::can_inject_input()
+                {
+                    app.manage(EnigoState::new()?);
+                }
                 let enigo_state = app
                     .try_state::<EnigoState>()
                     .ok_or("Enigo state not initialized")?;
@@ -794,9 +800,25 @@ fn should_send_auto_submit(auto_submit: bool, paste_method: PasteMethod) -> bool
     auto_submit && paste_method != PasteMethod::None
 }
 
+/// How a transcript reached the user.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Delivery {
+    /// Handed to the focused app by the configured paste method.
+    Typed,
+    /// Left on the clipboard for the user to paste: keystrokes can't be sent.
+    Copied,
+}
+
+fn needs_input_injection(paste_method: PasteMethod) -> bool {
+    !matches!(
+        paste_method,
+        PasteMethod::None | PasteMethod::ExternalScript
+    )
+}
+
 /// Pastes `text` into the focused app. Call from a worker thread, never the main
 /// thread: it sleeps between steps (input injection hops via `with_enigo`).
-pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
+pub fn paste(text: String, app_handle: AppHandle) -> Result<Delivery, String> {
     let _paste = PASTE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
     let settings = get_settings(&app_handle);
     let paste_method = settings.paste_method;
@@ -814,6 +836,12 @@ pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
         "Using paste method: {:?}, delay before: {}ms, delay after: {}ms",
         paste_method, paste_delay_ms, paste_delay_after_ms
     );
+
+    if needs_input_injection(paste_method) && !crate::input_access::can_inject_input() {
+        info!("Keystrokes can't be sent (no Accessibility): copying the transcript instead");
+        write_text_to_clipboard(&app_handle, &text)?;
+        return Ok(Delivery::Copied);
+    }
 
     // Perform the paste operation
     match paste_method {
@@ -855,7 +883,7 @@ pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
                     )
                 });
                 match reliable_result {
-                    Ok(()) => return Ok(()),
+                    Ok(()) => return Ok(Delivery::Typed),
                     Err(e) => {
                         log::warn!("Reliable paste unavailable ({e}); falling back to legacy paste")
                     }
@@ -894,7 +922,7 @@ pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
         write_text_to_clipboard(&app_handle, &text)?;
     }
 
-    Ok(())
+    Ok(Delivery::Typed)
 }
 
 #[cfg(test)]

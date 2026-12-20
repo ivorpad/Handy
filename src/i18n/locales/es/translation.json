@@ -82,6 +82,10 @@
       "hintBoth": "Permite ambos para continuar",
       "hintMicrophone": "Permite el micrófono para continuar",
       "welcomeBack": "Te damos la bienvenida de nuevo. Seguimos donde lo dejaste.",
+      "withoutAccessibility": {
+        "offer": "¿No puedes permitir Accesibilidad en este Mac? <skip>Continúa sin ella</skip>. En ese caso Handy no puede escribir por ti: copia tus palabras y tú las pegas con ⌘V. Tu atajo también necesita una tecla normal, como ⌥Space.",
+        "chosen": "Continuando sin Accesibilidad. Handy copia tus palabras y tú las pegas con ⌘V. Permítela arriba en cualquier momento para que Handy escriba por ti."
+      },
       "relaunch": "¿El atajo no responde después de esto? <relaunch>Reinicia Handy</relaunch> y volverás justo aquí."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Transcribiendo...",
     "processing": "Procesando...",
-    "loadingModel": "Cargando modelo..."
+    "loadingModel": "Cargando modelo...",
+    "copied": "Copiado. Pulsa ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} puede estar bloqueando 1 atajo",

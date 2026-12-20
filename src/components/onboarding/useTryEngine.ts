@@ -156,8 +156,10 @@ export const useTryEngine = ({ os }: { os: OSType }) => {
       clearTimeout(waitTimer.current);
       const way = takeRef.current ?? (lockedRef.current ? "tap" : "hold");
       // Read focus now, not when the result is shown.
+      // Copied, not typed: the words wait on the clipboard wherever the cursor is.
       const landed =
-        document.activeElement === field.current && document.hasFocus();
+        payload.outcome === "copied" ||
+        (document.activeElement === field.current && document.hasFocus());
       const settle = () => {
         waitingSince.current = null;
         setWaiting(false);

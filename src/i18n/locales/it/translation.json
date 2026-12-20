@@ -82,6 +82,10 @@
       "hintBoth": "Consenti entrambi per continuare",
       "hintMicrophone": "Consenti il microfono per continuare",
       "welcomeBack": "Bentornato. Riprendiamo da dove eri rimasto.",
+      "withoutAccessibility": {
+        "offer": "Non puoi consentire Accessibilità su questo Mac? <skip>Continua senza</skip>. In tal caso Handy non può scrivere al posto tuo: copia le tue parole e tu le incolli con ⌘V. La scorciatoia richiede anche un tasto normale, come ⌥Space.",
+        "chosen": "Stai continuando senza Accessibilità. Handy copia le tue parole e tu le incolli con ⌘V. Consentila qui sopra in qualsiasi momento per far scrivere Handy al posto tuo."
+      },
       "relaunch": "La scorciatoia non risponde dopo questo passaggio? <relaunch>Riavvia Handy</relaunch> e tornerai subito qui."
     },
     "shell": {
@@ -926,7 +930,8 @@
   "overlay": {
     "transcribing": "Trascrizione...",
     "processing": "Elaborazione...",
-    "loadingModel": "Caricamento del modello..."
+    "loadingModel": "Caricamento del modello...",
+    "copied": "Copiato. Premi ⌘V"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} potrebbe bloccare 1 scorciatoia",
